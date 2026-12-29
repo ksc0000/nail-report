@@ -1,0 +1,33 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ネイル試着</title>
+<style>
+:root{--ink:#2b2226;--sub:#7b6d73;--line:#e6dcdf;--bg:#faf6f5;--card:#fff;--ac:#b0304f}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 "Yu Gothic UI","Hiragino Sans",system-ui,sans-serif;color:var(--ink);background:var(--bg);height:100dvh;display:grid;grid-template-columns:minmax(0,1fr) 340px}
+main{position:relative;min-height:0;display:grid;place-items:center;padding:16px;background:#efe7e6}
+#view{position:relative;touch-action:none;line-height:0;box-shadow:0 6px 30px #0002;border-radius:10px;overflow:hidden}
+#view canvas{display:block;width:100%;height:100%}#hud{position:absolute;inset:0;cursor:pointer}
+#empty{max-width:440px;text-align:center}#empty h1{font-size:26px;margin:0 0 8px}#empty p{color:var(--sub);margin:0 0 20px}
+button,label.btn{font:inherit;color:inherit;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 14px;cursor:pointer;min-height:40px}
+button:hover,label.btn:hover{border-color:#c9b6bc}button:focus-visible,label.btn:focus-within,input:focus-visible{outline:3px solid #b0304f55;outline-offset:1px}
+.main,label.btn.main{background:var(--ac);color:#fff;border-color:var(--ac);display:inline-block}.main:hover,label.btn.main:hover{border-color:var(--ac);filter:brightness(1.08)}input[type=file]{position:absolute;opacity:0;width:1px;height:1px}
+aside{background:var(--card);border-left:1px solid var(--line);padding:18px;overflow:auto;display:flex;flex-direction:column;gap:18px}
+h2{font-size:13px;color:var(--sub);margin:0 0 8px;font-weight:600}.row{display:flex;flex-wrap:wrap;gap:8px}
+.sw{width:36px;height:36px;min-height:0;padding:0;border-radius:50%;border:1px solid #0002}[aria-pressed=true]{border-color:var(--ac);box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--ac)}
+.chip{padding:6px 12px;min-height:36px;border-radius:18px}.chip[aria-pressed=true]{box-shadow:none;background:var(--ac);color:#fff}
+.rng{display:grid;grid-template-columns:76px 1fr;align-items:center;gap:10px}input[type=range]{width:100%;accent-color:var(--ac)}input[type=color]{width:36px;height:36px;padding:0;border:0;background:none;cursor:pointer}
+#st{position:absolute;left:50%;top:26px;transform:translateX(-50%);background:#2b2226e8;color:#fff;border-radius:18px;padding:7px 16px;font-size:14px;pointer-events:none;max-width:90%;z-index:3}#st:empty{display:none}
+.hint{color:var(--sub);font-size:13px;margin:8px 0 0}.off{display:none!important}
+@media(max-width:820px){body{grid-template-columns:1fr;grid-template-rows:52dvh minmax(0,1fr)}aside{border-left:0;border-top:1px solid var(--line)}main{padding:8px}}
+</style>
+<main id="stage"><div id="st" role="status"></div>
+<div id="empty"><h1>ネイル試着</h1><p>手の写真を開くと、爪に自動で色が乗ります。写真はこのPCの外に出ません。</p><label class="btn main">写真を開く<input type="file" accept="image/*" class="file"></label>
+<div id="smp" class="off"><p class="hint" style="margin-top:22px">見本で試す</p><div class="row" style="justify-content:center"></div></div></div>
+<div id="view" class="off"><canvas id="pic"></canvas><canvas id="hud"></canvas></div></main>
+<aside id="panel" class="off">
+<div class="row"><label class="btn">別の写真<input type="file" accept="image/*" class="file"></label><button id="cmp">長押しで元の写真</button><button id="save" class="main">保存</button></div>
+<div><h2>塗る爪</h2><div class="row"><button class="chip" id="all">全部の爪</button><button class="chip" id="onlysel">選んだ爪だけ</button></div></div>
+<div><h2>色</h2><div class="row" id="cols"></div></div>
+<div><h2>柄</h2><div class="row" id="styles"></div><div class="rng off" id="c2row" style="margin-top:10px"><span id="c2name">2色目</span><input type="color" id="c2" aria-label="2色目"></div></div>
+<div><h2>つや</h2><div class="row" id="fin"></div></div>
+<div><h2>爪の形と長さ</h2><div class="row" id="shapes"></div><label class="rng" style="margin-top:10px"><span>長さを足す</span><input type="range" id="ext" min="0" max="80" value="0"></label><label class="rng"><span>色の濃さ</span><input type="range" id="op" min="30" max="100" value="100"></label></div>
+<div><h2>位置を直す</h2><div class="row"><button id="del">この爪を外す</button><button id="reset">自動の形に戻す</button></div><p class="hint">爪を選ぶと白い丸が出ます。先・根元・横の丸を動かすと形が変わります。抜けた爪は、根元から先へなぞると追加できます。</p></div>
+</aside><script type="module" src="app.js"></script></html>
